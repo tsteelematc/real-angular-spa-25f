@@ -1,0 +1,63 @@
+<h1>
+  {{ title() }}
+</h1>
+<ul>
+
+  <!-- New Angular control flow blocks -->
+  @for (quiz of quizzes(); track quiz) {
+    <li
+      [style.color]="quiz.color"
+      [title]="quiz.color"
+      style="cursor: pointer; color: pink"
+    >
+      {{ quiz.name }}
+
+      @if (quiz.showDelete) {
+        <button
+          (click)="deleteQuiz(quiz)"
+        >
+          Delete
+        </button>
+      }
+    </li>
+  }
+
+  <!-- Old Angular way -->
+   <!-- <li
+    *ngFor="let q of this.quizzes()"
+   >
+    {{ q.name }}
+    <button
+      *ngIf="q.showDelete"
+    >
+      Delete
+    </button>
+   </li> -->
+
+</ul>
+
+<button
+  (click)="addFunnyQuiz()"
+>
+  Add Funny Quiz
+</button>
+
+<br />
+<br />
+
+<div
+  style="background-color: skyblue; padding: 8px;"
+>
+  <input 
+    type="text"
+    [(ngModel)]="newQuizName "
+  />
+
+  <button
+    (click)="addQuiz()"
+    [disabled]="newQuizName().length === 0"
+  >
+    Add
+  </button>
+
+</div>
